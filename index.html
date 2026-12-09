@@ -4,75 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Глоссарий EN-RU</title>
+<title>Глоссарий EN–RU</title>
 <script>
   // ▼▼▼ Адрес веб-приложения Apps Script (заканчивается на /exec). Вставьте свой между кавычками. ▼▼▼
-  const API_URL = 'https://script.google.com/macros/s/AKfycbypILJDIfVicBl5qVrXoL5092L0BoHhWuiz90SU2_shfRZuh1Qm52t10I8488RukmF2tQ/exec';
+  const API_URL = 'ВСТАВЬТЕ_СЮДА_АДРЕС_ВЕБ-ПРИЛОЖЕНИЯ';
   // ▲▲▲
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#1F3864;--navy-2:#2c4a7c;--ink:#1f2933;--muted:#52606d;--faint:#7b8794;--line:#d9e2ec;--bg:#f4f6fa;--ok:#1e7a46;--err:#b42318;--warn:#a15c07}
+  :root{
+    --green:#2b5e4a; --green-deep:#1d4234; --green-soft:#e4efe8; --green-wash:#f2f6f3;
+    --ink:#1c2a24; --muted:#5a6d64; --faint:#82948b; --line:#d6e3db; --white:#fff;
+    --err:#b42318; --err-soft:#fdecea; --warn:#8a5a00;
+    --r-lg:14px; --r-md:10px; --r-sm:8px;
+  }
   *{box-sizing:border-box}
-  body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:var(--ink);font-size:15px}
-  header{background:var(--navy);color:#fff}
-  .bar{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .bar h1{font-size:19px;margin:0;font-weight:bold;letter-spacing:.2px}
-  .bar button.link{background:none;border:0;color:#cfd8e6;cursor:pointer;font-size:14px;padding:4px}
-  .bar button.link:hover{color:#fff;text-decoration:underline}
-  main{max-width:1080px;margin:0 auto;padding:24px}
-  .card{background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  .narrow{max-width:420px;margin:48px auto}
-  .tabs{display:flex;gap:4px;margin-bottom:-1px}
-  .tabs button{background:#e4e9f1;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:11px 20px;font-size:15px;cursor:pointer;color:var(--muted)}
-  .tabs button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:bold}
-  .panel{border-top-left-radius:0}
-  h2{font-size:18px;color:var(--navy);margin:0 0 6px}
-  p.lead{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.45}
-  fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 16px;padding:12px 16px}
-  legend{font-weight:bold;padding:0 6px;font-size:14px}
-  label.field{display:block;font-weight:bold;font-size:14px;margin:0 0 6px}
-  label.field .req{color:var(--err)}
-  .row{margin-bottom:16px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media (max-width:700px){.grid2{grid-template-columns:1fr}.tabs button{padding:10px 12px}}
-  input[type=text],input[type=email],input[type=password],input[type=search],select{width:100%;padding:9px 11px;border:1px solid #cbd2d9;border-radius:6px;font-size:15px;font-family:inherit;background:#fff}
-  input[type=file]{font-size:14px}
-  input:focus,select:focus,button:focus-visible{outline:2px solid #7aa2e3;outline-offset:1px}
-  label.opt{display:inline-flex;align-items:center;gap:6px;margin:4px 18px 4px 0;font-size:14px;cursor:pointer}
-  label.opt.hidden{display:none}
-  .hint{font-size:12px;color:var(--faint);margin-top:6px}
-  .btn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:11px 22px;font-size:15px;cursor:pointer}
-  .btn:hover{background:var(--navy-2)}
-  .btn:disabled{opacity:.6;cursor:default}
-  .btn.secondary{background:#e4e9f1;color:var(--navy)}
-  .msg{margin-top:14px;font-size:14px;line-height:1.5}
-  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
-  .msg a{color:var(--navy)}
-  .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--green-wash);color:var(--ink);font:400 15px/1.5 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  button,input,select{font:inherit;color:inherit}
+  a{color:var(--green)}
+  :focus-visible{outline:3px solid rgba(43,94,74,.35);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  [hidden]{display:none!important}
+
+  /* ---------- шапка ---------- */
+  header{background:var(--green);color:var(--white)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 18px}
+  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .brand p{margin:0;color:#cfe2d8;font-size:14px}
+  .exit{background:transparent;border:1px solid rgba(255,255,255,.35);color:var(--white);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+  .exit:hover{background:rgba(255,255,255,.12)}
+  nav.tabs{display:flex;gap:6px}
+  nav.tabs button{background:transparent;border:0;color:#cfe2d8;padding:12px 18px 14px;font-size:15px;font-weight:500;cursor:pointer;border-radius:var(--r-sm) var(--r-sm) 0 0}
+  nav.tabs button:hover{color:var(--white)}
+  nav.tabs button[aria-selected=true]{background:var(--green-wash);color:var(--green-deep);font-weight:600}
+
+  /* ---------- содержимое ---------- */
+  main.wrap{padding-top:32px;padding-bottom:56px}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 32px 32px}
+  @media (max-width:640px){.panel{padding:20px}.wrap{padding:0 14px}nav.tabs button{padding:10px 12px 12px}}
+  h2{margin:0 0 4px;font-size:21px;font-weight:700;color:var(--green-deep);letter-spacing:-.01em}
+  .lead{margin:0 0 24px;color:var(--muted);max-width:68ch}
+  h3{margin:0 0 10px;font-size:15px;font-weight:600}
+  .block{padding:18px 0;border-top:1px solid var(--line)}
+  .block:first-of-type{border-top:0;padding-top:0}
+  .note{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#fff4dc;color:var(--warn);font-size:12px;font-weight:500;vertical-align:2px}
+  .hint{font-size:13px;color:var(--faint);margin-top:6px}
+
+  label.field{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  label.field .req{color:var(--green)}
+  .row{margin-bottom:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:720px){.grid2{grid-template-columns:1fr;gap:0}}
+  input[type=text],input[type=email],input[type=password],input[type=search],select{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);font-size:15px}
+  input:hover,select:hover{border-color:#b9cfc2}
+  input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(43,94,74,.15)}
+  input.invalid{border-color:var(--err);box-shadow:0 0 0 3px rgba(180,35,24,.12)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--white);border:0;border-radius:var(--r-sm);padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--green-deep)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn.ghost{background:var(--green-soft);color:var(--green-deep)}
+  .btn.ghost:hover{background:#d5e7dc}
+  .spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .msg{margin-top:14px;font-size:14px;line-height:1.5;padding:0}
+  .msg:empty{display:none}
+  .msg.ok{color:var(--green-deep);background:var(--green-soft);padding:12px 14px;border-radius:var(--r-sm)}
+  .msg.err{color:var(--err);background:var(--err-soft);padding:12px 14px;border-radius:var(--r-sm)}
+  .msg.wait{color:var(--muted)}
+
+  /* ---------- зоны перетаскивания ---------- */
+  .drops{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+  @media (max-width:720px){.drops{grid-template-columns:1fr}}
+  .drop{position:relative;display:flex;gap:18px;align-items:center;min-height:132px;padding:20px 22px;border:2px dashed #b7cdbf;border-radius:var(--r-lg);background:var(--green-wash);cursor:pointer;transition:border-color .15s,background .15s}
+  .drop:hover{border-color:var(--green)}
+  .drop:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(43,94,74,.15)}
+  .drop.over{border-color:var(--green);background:var(--green-soft)}
+  .drop.filled{border-style:solid;border-color:var(--green);background:var(--white)}
+  .drop .lang{flex:none;font-size:54px;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--green)}
+  .drop.filled .lang{color:var(--green-deep)}
+  .drop .what{font-weight:600}
+  .drop .how{color:var(--muted);font-size:14px}
+  .drop .file{font-weight:600;color:var(--green-deep);word-break:break-all}
+  .drop .size{color:var(--muted);font-size:13px}
+  .drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+  .drop .clear{position:relative;z-index:1;margin-top:6px;background:none;border:0;padding:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
+
+  /* ---------- чипы-фильтры ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px}
+  .chip span{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:14px;cursor:pointer;user-select:none}
+  .chip span:hover{border-color:var(--green)}
+  .chip input:checked + span{background:var(--green);border-color:var(--green);color:var(--white)}
+  .chip input:focus-visible + span{outline:3px solid rgba(43,94,74,.35);outline-offset:2px}
+  .chip.hidden{display:none}
+
+  /* ---------- просмотр ---------- */
+  .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:10px}
   @media (max-width:860px){.filters{grid-template-columns:1fr 1fr}}
-  .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:6px 0 10px;gap:12px;flex-wrap:wrap}
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 12px;color:var(--muted);font-size:14px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md)}
   table{border-collapse:collapse;width:100%;font-size:14px}
-  th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:bold;position:sticky;top:0}
-  td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
-  tr:nth-child(even) td{background:#f8fafc}
-  td.term{font-weight:bold}
-  td .ctx{color:var(--muted);font-size:12.5px;margin-top:3px;font-weight:normal}
-  td .note{color:var(--warn);font-size:12.5px;margin-top:4px}
-  .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-size:14px}
-  .empty{padding:28px;text-align:center;color:var(--muted)}
-  [hidden]{display:none !important}
+  th{background:var(--green-soft);color:var(--green-deep);text-align:left;padding:11px 14px;font-weight:600;white-space:nowrap}
+  td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+  tbody tr:hover td{background:#f7faf8}
+  td.term{font-weight:600}
+  td .ctx{color:var(--muted);font-size:13px;margin-top:3px;font-weight:400}
+  td .remark{color:var(--warn);font-size:13px;margin-top:4px}
+  .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;font-size:14px;color:var(--muted)}
+  .empty{padding:32px;text-align:center;color:var(--muted)}
+
+  /* ---------- вход ---------- */
+  .narrow{max-width:440px;margin:24px auto 0}
 </style>
 </head>
 <body>
-<header><div class="bar">
-  <h1>Глоссарий EN-RU</h1>
-  <button class="link" id="logout" hidden>Выйти</button>
-</div></header>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <h1>Глоссарий EN–RU</h1>
+        <p>Терминология из переводов компании</p>
+      </div>
+      <button class="exit" id="logout" hidden>Выйти</button>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs" hidden>
+      <button role="tab" data-tab="upload" aria-selected="true">Загрузка</button>
+      <button role="tab" data-tab="export" aria-selected="false">Выгрузка</button>
+      <button role="tab" data-tab="view" aria-selected="false">Просмотр</button>
+    </nav>
+  </div>
+</header>
 
-<main>
+<main class="wrap">
   <!-- Вход -->
-  <section id="login" class="card narrow" hidden>
+  <section id="login" class="panel narrow" hidden>
     <h2>Вход</h2>
     <p class="lead">Введите код доступа, который вам выдал администратор глоссария.</p>
     <form id="loginForm">
@@ -85,87 +160,93 @@
     </form>
   </section>
 
-  <!-- Приложение -->
-  <section id="app" hidden>
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="upload" aria-selected="true">Загрузка</button>
-      <button role="tab" data-tab="export" aria-selected="false">Выгрузка</button>
-      <button role="tab" data-tab="view" aria-selected="false">Просмотр</button>
-    </div>
-
-    <!-- Загрузка -->
-    <div class="card panel" data-panel="upload">
-      <h2>Загрузить оригинал и перевод</h2>
-      <p class="lead">Агент разберёт пару при ближайшей ежедневной обработке и добавит новые термины в глоссарий. Форматы: .docx, .doc, .pdf, .xlsx, .xls, до 10 МБ каждый.</p>
-      <form id="uploadForm">
-        <div class="grid2">
-          <div class="row">
-            <label class="field" for="fileEn">Файл на английском <span class="req">*</span></label>
-            <input type="file" id="fileEn" accept=".docx,.doc,.pdf,.xlsx,.xls" required>
-          </div>
-          <div class="row">
-            <label class="field" for="fileRu">Файл на русском <span class="req">*</span></label>
-            <input type="file" id="fileRu" accept=".docx,.doc,.pdf,.xlsx,.xls" required>
-          </div>
-        </div>
-        <div class="grid2">
-          <div class="row">
-            <label class="field" for="uploader">Кто загружает <span class="req">*</span></label>
-            <input type="text" id="uploader" placeholder="Имя или почта" required>
-          </div>
-          <div class="row">
-            <label class="field" for="project">Проект</label>
-            <input type="text" id="project" list="projectList" placeholder="Необязательно">
-            <datalist id="projectList"></datalist>
-          </div>
+  <!-- Загрузка -->
+  <section class="panel" data-panel="upload" hidden>
+    <h2>Загрузить оригинал и перевод</h2>
+    <p class="lead">Агент разберёт пару при ближайшей ежедневной обработке и добавит новые термины в глоссарий. Форматы: .docx, .doc, .pdf, .xlsx, .xls, до 10 МБ каждый.</p>
+    <form id="uploadForm" novalidate>
+      <div class="drops">
+        <label class="drop" data-lang="EN">
+          <span class="lang" aria-hidden="true">EN</span>
+          <span class="body">
+            <span class="empty-state"><span class="what">Оригинал на английском</span><br><span class="how">Перетащите файл сюда или нажмите, чтобы выбрать</span></span>
+            <span class="chosen" hidden><span class="file"></span><br><span class="size"></span><br><button type="button" class="clear">Убрать файл</button></span>
+          </span>
+          <input type="file" accept=".docx,.doc,.pdf,.xlsx,.xls" aria-label="Файл на английском">
+        </label>
+        <label class="drop" data-lang="RU">
+          <span class="lang" aria-hidden="true">RU</span>
+          <span class="body">
+            <span class="empty-state"><span class="what">Перевод на русский</span><br><span class="how">Перетащите файл сюда или нажмите, чтобы выбрать</span></span>
+            <span class="chosen" hidden><span class="file"></span><br><span class="size"></span><br><button type="button" class="clear">Убрать файл</button></span>
+          </span>
+          <input type="file" accept=".docx,.doc,.pdf,.xlsx,.xls" aria-label="Файл на русском">
+        </label>
+      </div>
+      <p class="hint" style="margin:-10px 0 22px">Можно перетащить оба файла сразу: если в именах есть EN и RU, они разложатся сами.</p>
+      <div class="grid2">
+        <div class="row">
+          <label class="field" for="uploader">Кто загружает <span class="req">*</span></label>
+          <input type="text" id="uploader" placeholder="Имя или почта">
         </div>
         <div class="row">
-          <label class="field" for="comment">Комментарий</label>
-          <input type="text" id="comment" placeholder="Необязательно">
+          <label class="field" for="project">Проект</label>
+          <input type="text" id="project" list="projectList" placeholder="Необязательно">
+          <datalist id="projectList"></datalist>
         </div>
-        <button class="btn" type="submit" id="uploadBtn">Отправить</button>
-        <div class="msg" id="uploadMsg" role="status"></div>
-      </form>
-    </div>
+      </div>
+      <div class="row">
+        <label class="field" for="comment">Комментарий</label>
+        <input type="text" id="comment" placeholder="Необязательно">
+      </div>
+      <button class="btn" type="submit" id="uploadBtn">Отправить файлы</button>
+      <div class="msg" id="uploadMsg" role="status"></div>
+    </form>
+  </section>
 
-    <!-- Выгрузка -->
-    <div class="card panel" data-panel="export" hidden>
-      <h2>Скачать подборку</h2>
-      <p class="lead">Опишите, что нужно, и/или отметьте тематики. Если в поле ничего не отмечено, оно не ограничивает выборку.</p>
-      <fieldset><legend>Поиск по запросу (необязательно)</legend>
-        <input type="text" id="query" placeholder="Например: глоссарий по позициям технологического оборудования">
-        <div class="hint">Поиск по словам запроса в терминах, переводах, тематиках и контексте. Отмеченные ниже тематики дополнительно сужают поиск.</div>
-      </fieldset>
-      <div id="groups">Загрузка списков…</div>
-      <fieldset><legend>Копия на почту (НЕ КОРПОРАТИВНУЮ, необязательно)</legend>
-        <input type="email" id="email" placeholder="name@example.com">
-      </fieldset>
+  <!-- Выгрузка -->
+  <section class="panel" data-panel="export" hidden>
+    <h2>Скачать подборку</h2>
+    <p class="lead">Отметьте тематики, подтемы или проекты. Если в группе ничего не отмечено, она не ограничивает выборку.</p>
+    <div class="block">
+      <h3><label for="query">Поиск по запросу</label><span class="note">Функция в разработке</span></h3>
+      <input type="text" id="query" placeholder="Например: глоссарий по позициям технологического оборудования">
+      <div class="hint">Пока ищет только по словам запроса в терминах, переводах, тематиках и контексте. Отмеченные ниже тематики дополнительно сужают поиск.</div>
+    </div>
+    <div id="groups"><div class="block hint">Загружаю списки…</div></div>
+    <div class="block">
+      <h3><label for="email">Копия на почту (НЕ КОРПОРАТИВНУЮ, необязательно)</label></h3>
+      <input type="email" id="email" placeholder="name@example.com">
+      <div class="hint">На адреса @irkoil.ru подборки не отправляются.</div>
+    </div>
+    <div class="block">
       <button class="btn" id="exportBtn" disabled>Скачать Excel</button>
       <div class="msg" id="exportMsg" role="status"></div>
     </div>
+  </section>
 
-    <!-- Просмотр -->
-    <div class="card panel" data-panel="view" hidden>
-      <h2>Глоссарий</h2>
-      <div class="filters">
-        <input type="search" id="vSearch" placeholder="Поиск: термин, перевод, контекст…" aria-label="Поиск">
-        <select id="vTopic" aria-label="Тематика"><option value="">Все тематики</option></select>
-        <select id="vSub" aria-label="Подтема"><option value="">Все подтемы</option></select>
-        <select id="vProject" aria-label="Проект"><option value="">Все проекты</option></select>
-      </div>
-      <div class="meta"><span id="vCount"></span><button class="btn secondary" id="vReload">Обновить</button></div>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th>Термин (EN)</th><th>Перевод (RU)</th><th>Подтема</th><th>Проект</th></tr></thead>
-          <tbody id="vBody"><tr><td colspan="4" class="empty">Загрузка…</td></tr></tbody>
-        </table>
-      </div>
-      <div class="pager" id="vPager"></div>
+  <!-- Просмотр -->
+  <section class="panel" data-panel="view" hidden>
+    <h2>Глоссарий</h2>
+    <p class="lead">Все термины с переводами и контекстом. Поиск работает по термину, переводу и контексту.</p>
+    <div class="filters">
+      <input type="search" id="vSearch" placeholder="Найти термин или перевод" aria-label="Поиск">
+      <select id="vTopic" aria-label="Тематика"><option value="">Все тематики</option></select>
+      <select id="vSub" aria-label="Подтема"><option value="">Все подтемы</option></select>
+      <select id="vProject" aria-label="Проект"><option value="">Все проекты</option></select>
     </div>
+    <div class="meta"><span id="vCount"></span><button class="btn ghost" id="vReload">Обновить</button></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Термин (EN)</th><th>Перевод (RU)</th><th>Подтема</th><th>Проект</th></tr></thead>
+        <tbody id="vBody"><tr><td colspan="4" class="empty">Загружаю глоссарий…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pager" id="vPager"></div>
   </section>
 
   <!-- Сайт не настроен -->
-  <section id="setup" class="card narrow" hidden>
+  <section id="setup" class="panel narrow" hidden>
     <h2>Сайт ещё не настроен</h2>
     <p class="lead">Администратору: откройте файл <b>index.html</b> в репозитории и вставьте адрес веб-приложения Apps Script в строку <code>API_URL</code>.</p>
   </section>
@@ -176,9 +257,10 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var STORE = 'glossary_code';
-  var code = '';
-  var OPTIONS = null, GLOSSARY = null;
-  var PAGE_SIZE = 50, page = 1;
+  var code = '', OPTIONS = null, GLOSSARY = null, PAGE_SIZE = 50, page = 1, currentTab = 'upload';
+  var BLOCKED_DOMAINS = ['irkoil.ru'];
+  var ALLOWED = ['.docx', '.doc', '.pdf', '.xlsx', '.xls'], MAX_MB = 10;
+  var picked = { EN: null, RU: null };
   var STOP = ['мне','нужен','нужна','нужно','нужны','глоссарий','глоссария','глоссарию','подборка','подборку','подборки',
     'термины','терминов','терминам','список','хочу','дай','дайте','пожалуйста','для','про','по','на','в','и','с','о','об',
     'все','всё','the','a','an','of','for','and','on','in','to','terms','glossary'];
@@ -188,16 +270,10 @@
 
   function api(action, payload) {
     var body = Object.assign({ action: action, code: code }, payload || {});
-    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })   // text/plain — без лишних CORS-проверок
-      .then(function (r) {
-        if (!r.ok) throw new Error('Сервер ответил ' + r.status);
-        return r.json();
-      })
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error('Сервер ответил ' + r.status); return r.json(); })
       .then(function (res) {
-        if (res.auth === false) {
-          logout(code ? 'Код доступа изменился или неверен. Войдите снова.' : '');
-          throw new Error(res.error);
-        }
+        if (res.auth === false) { logout(code ? 'Код доступа изменился или неверен. Войдите снова.' : ''); throw new Error(res.error); }
         if (!res.ok) throw new Error(res.error || 'Ошибка сервера');
         return res.data;
       }, function (err) {
@@ -206,45 +282,44 @@
       });
   }
 
-  function show(section) {
-    ['login', 'app', 'setup'].forEach(function (s) { $(s).hidden = s !== section; });
-    $('logout').hidden = section !== 'app';
+  function msg(el, text, kind) { el.className = 'msg' + (kind ? ' ' + kind : ''); el.textContent = text; }
+  function busy(btn, on, label) {
+    btn.disabled = on;
+    if (on) { btn.dataset.label = btn.textContent; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>' + label; }
+    else if (btn.dataset.label) { btn.textContent = btn.dataset.label; }
   }
 
-  function msg(el, text, kind) { el.className = 'msg' + (kind ? ' ' + kind : ''); el.textContent = text; }
+  // ---------- экраны ----------
+  function showScreen(name) {
+    $('login').hidden = name !== 'login';
+    $('setup').hidden = name !== 'setup';
+    $('tabs').hidden = name !== 'app';
+    $('logout').hidden = !(name === 'app' && code);
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = name !== 'app' || p.dataset.panel !== currentTab; });
+  }
+  function selectTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
+    showScreen('app');
+    if (tab === 'view' && !GLOSSARY) loadGlossary();
+  }
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListener('click', function () { selectTab(b.dataset.tab); }); });
 
   function logout(text) {
     code = ''; storeSet(''); OPTIONS = null; GLOSSARY = null;
-    show('login'); msg($('loginMsg'), text || '', 'err'); $('code').value = ''; $('code').focus();
+    showScreen('login'); msg($('loginMsg'), text || '', text ? 'err' : ''); $('code').value = ''; $('code').focus();
   }
+  function enterApp() { selectTab(currentTab); loadOptions(); }
 
-  function enterApp() {
-    show('app');
-    $('logout').hidden = !code;            // без кода доступа выходить не из чего
-    loadOptions();
-  }
-
-  // ---------- вход ----------
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var btn = $('loginBtn');
-    code = $('code').value.trim();
-    if (!code) return;
-    btn.disabled = true; msg($('loginMsg'), 'Проверяю…');
-    api('login').then(function () { storeSet(code); msg($('loginMsg'), ''); enterApp(); })
+    code = $('code').value.trim(); if (!code) return;
+    busy($('loginBtn'), true, 'Проверяю…'); msg($('loginMsg'), '');
+    api('login').then(function () { storeSet(code); enterApp(); })
       .catch(function (err) { msg($('loginMsg'), err.message, 'err'); })
-      .then(function () { btn.disabled = false; });
+      .then(function () { busy($('loginBtn'), false); });
   });
   $('logout').addEventListener('click', function () { logout(''); });
-
-  // ---------- вкладки ----------
-  document.querySelectorAll('.tabs button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
-      document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== b.dataset.tab; });
-      if (b.dataset.tab === 'view' && !GLOSSARY) loadGlossary();
-    });
-  });
 
   // ---------- справочники ----------
   function loadOptions() {
@@ -256,137 +331,182 @@
       fillSelect($('vTopic'), o.topics, 'Все тематики');
       fillSelect($('vProject'), o.projects, 'Все проекты');
       syncViewSubs();
-    }).catch(function (err) { $('groups').textContent = 'Не удалось загрузить списки: ' + err.message; });
+    }).catch(function (err) { $('groups').innerHTML = ''; var d = document.createElement('div'); d.className = 'block msg err'; d.textContent = 'Не удалось загрузить списки: ' + err.message; $('groups').appendChild(d); });
   }
-
   function fillSelect(sel, list, allLabel) {
     var cur = sel.value; sel.innerHTML = '';
-    var first = document.createElement('option'); first.value = ''; first.textContent = allLabel; sel.appendChild(first);
-    (list || []).forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    [''].concat(list || []).forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v || allLabel; sel.appendChild(o); });
     if ((list || []).indexOf(cur) >= 0) sel.value = cur;
   }
 
   // ---------- выгрузка ----------
   var GROUPS = [['topics', 'Тематика'], ['subs', 'Подтема'], ['projects', 'Проект']];
-
   function renderGroups(o) {
     var box = $('groups'); box.innerHTML = '';
     GROUPS.forEach(function (g) {
-      var fs = document.createElement('fieldset');
-      var lg = document.createElement('legend'); lg.textContent = g[1]; fs.appendChild(lg);
+      var block = document.createElement('div'); block.className = 'block';
+      var h = document.createElement('h3'); h.textContent = g[1]; block.appendChild(h);
+      var chips = document.createElement('div'); chips.className = 'chips'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', g[1]);
       var list = o[g[0]] || [];
-      if (!list.length) { var h = document.createElement('span'); h.className = 'hint'; h.textContent = 'пока нет значений'; fs.appendChild(h); }
+      if (!list.length) { var e = document.createElement('span'); e.className = 'hint'; e.textContent = 'Пока нет значений'; chips.appendChild(e); }
       list.forEach(function (v) {
-        var l = document.createElement('label'); l.className = 'opt'; l.dataset.g = g[0]; l.dataset.v = v;
+        var l = document.createElement('label'); l.className = 'chip'; l.dataset.g = g[0]; l.dataset.v = v;
         var c = document.createElement('input'); c.type = 'checkbox'; c.dataset.g = g[0]; c.value = v;
-        l.appendChild(c); l.appendChild(document.createTextNode(v)); fs.appendChild(l);
+        var s = document.createElement('span'); s.textContent = v;
+        l.appendChild(c); l.appendChild(s); chips.appendChild(l);
       });
-      if (g[0] === 'subs') { var sh = document.createElement('div'); sh.className = 'hint'; sh.id = 'subsHint'; fs.appendChild(sh); }
-      box.appendChild(fs);
+      block.appendChild(chips);
+      if (g[0] === 'subs') { var hint = document.createElement('div'); hint.className = 'hint'; hint.id = 'subsHint'; block.appendChild(hint); }
+      box.appendChild(block);
     });
     box.querySelectorAll('input[data-g=topics]').forEach(function (c) { c.addEventListener('change', syncExportSubs); });
     $('exportBtn').disabled = false;
   }
-
-  function subVisible(sub, pickedTopics) {
-    if (!pickedTopics.length) return true;
-    var topics = (OPTIONS && OPTIONS.subTopics && OPTIONS.subTopics[sub]) || [];
-    return topics.some(function (t) { return pickedTopics.indexOf(t) >= 0; });
+  function subVisible(sub, topics) {
+    if (!topics.length) return true;
+    var own = (OPTIONS && OPTIONS.subTopics && OPTIONS.subTopics[sub]) || [];
+    return own.some(function (t) { return topics.indexOf(t) >= 0; });
   }
-
   function syncExportSubs() {
-    var picked = [];
-    document.querySelectorAll('input[data-g=topics]:checked').forEach(function (c) { picked.push(c.value); });
+    var topics = []; document.querySelectorAll('#groups input[data-g=topics]:checked').forEach(function (c) { topics.push(c.value); });
     var shown = 0;
-    document.querySelectorAll('label.opt[data-g=subs]').forEach(function (l) {
-      var vis = subVisible(l.dataset.v, picked);
+    document.querySelectorAll('#groups .chip[data-g=subs]').forEach(function (l) {
+      var vis = subVisible(l.dataset.v, topics);
       l.classList.toggle('hidden', !vis);
       if (!vis) l.querySelector('input').checked = false; else shown++;
     });
-    var hint = $('subsHint'); if (hint) hint.textContent = picked.length && !shown ? 'У выбранной тематики пока нет подтем.' : '';
+    var hint = $('subsHint'); if (hint) hint.textContent = topics.length && !shown ? 'У выбранной тематики пока нет подтем.' : '';
   }
+  function isBlocked(email) {
+    var domain = email.trim().toLowerCase().split('@').pop();
+    return BLOCKED_DOMAINS.some(function (d) { return domain === d || domain.slice(-(d.length + 1)) === '.' + d; });
+  }
+  $('email').addEventListener('input', function () { this.classList.remove('invalid'); });
 
   function doExport() {
     var btn = $('exportBtn'); if (btn.disabled) return;
-    var f = { topics: [], subs: [], projects: [], statuses: [], query: $('query').value, email: $('email').value.trim() };
+    var email = $('email').value.trim();
+    if (email && isBlocked(email)) {
+      $('email').classList.add('invalid');
+      msg($('exportMsg'), 'Отправка на корпоративную почту (@irkoil.ru) запрещена. Укажите личный адрес или оставьте поле пустым.', 'err');
+      $('email').focus(); return;
+    }
+    var f = { topics: [], subs: [], projects: [], statuses: [], query: $('query').value, email: email };
     document.querySelectorAll('#groups input[type=checkbox]:checked').forEach(function (c) { f[c.dataset.g].push(c.value); });
-    btn.disabled = true;
-    msg($('exportMsg'), f.query.trim() ? 'Подбираю термины по запросу…' : 'Готовлю файл…');
+    busy(btn, true, 'Готовлю файл…'); msg($('exportMsg'), '');
     api('export', { filters: f }).then(function (res) {
-      if (!res.count) { msg($('exportMsg'), 'По выбранным условиям (' + res.label + ') терминов пока нет.'); return; }
+      if (!res.count) { msg($('exportMsg'), 'По выбранным условиям (' + res.label + ') терминов пока нет.', 'err'); return; }
       var bin = atob(res.data), bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      var href = URL.createObjectURL(blob);
+      var href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
       var a = document.createElement('a'); a.href = href; a.download = res.name; document.body.appendChild(a); a.click(); a.remove();
       var box = $('exportMsg'); box.className = 'msg ok';
-      box.textContent = 'Готово: ' + res.count + ' терминов (' + res.label + '). Файл сохранён в загрузки.' + (res.mailed ? ' Копия отправлена на почту.' : '') + ' ';
+      box.textContent = 'Скачан файл «' + res.name + '»: ' + res.count + ' терминов (' + res.label + ').' + (res.mailed ? ' Копия отправлена на почту.' : '') + ' ';
       var again = document.createElement('a'); again.href = href; again.download = res.name; again.textContent = 'Скачать ещё раз';
       box.appendChild(again);
     }).catch(function (err) { msg($('exportMsg'), err.message, 'err'); })
-      .then(function () { btn.disabled = false; });
+      .then(function () { busy(btn, false); });
   }
   $('exportBtn').addEventListener('click', doExport);
   $('query').addEventListener('keydown', function (e) { if (e.key === 'Enter') doExport(); });
 
-  // ---------- загрузка ----------
-  var ALLOWED = ['.docx', '.doc', '.pdf', '.xlsx', '.xls'], MAX_MB = 10;
+  // ---------- загрузка: выбор и перетаскивание ----------
+  function extOf(name) { return ((name.match(/\.[A-Za-z0-9]+$/) || [''])[0]).toLowerCase(); }
+  function sizeText(n) { return n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(n / 1024)) + ' КБ'; }
+  function langOf(name) {
+    var stem = name.replace(/\.[A-Za-z0-9]+$/, '');
+    if (/(^|[\s_.\-])(EN|ENG)$/i.test(stem) || /(^|[\s_.\-])(EN|ENG)([\s_.\-]|$)/i.test(stem)) return 'EN';
+    if (/(^|[\s_.\-])(RU|RUS)$/i.test(stem) || /(^|[\s_.\-])(RU|RUS)([\s_.\-]|$)/i.test(stem)) return 'RU';
+    return '';
+  }
+  function setFile(lang, file) {
+    var zone = document.querySelector('.drop[data-lang=' + lang + ']');
+    if (file) {
+      var ext = extOf(file.name);
+      if (ALLOWED.indexOf(ext) < 0) { msg($('uploadMsg'), 'Формат «' + file.name + '» не подходит. Можно: ' + ALLOWED.join(', ') + '.', 'err'); return; }
+      if (file.size > MAX_MB * 1048576) { msg($('uploadMsg'), 'Файл «' + file.name + '» больше ' + MAX_MB + ' МБ. Попробуйте уменьшить его, например убрать картинки.', 'err'); return; }
+      msg($('uploadMsg'), '');
+    }
+    picked[lang] = file || null;
+    zone.classList.toggle('filled', !!file);
+    zone.querySelector('.empty-state').hidden = !!file;
+    zone.querySelector('.chosen').hidden = !file;
+    if (file) { zone.querySelector('.file').textContent = file.name; zone.querySelector('.size').textContent = sizeText(file.size); }
+    zone.querySelector('input[type=file]').value = '';
+  }
+  function placeFiles(files, targetLang) {
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return;
+    if (files.length === 1) { setFile(targetLang, files[0]); return; }
+    var en = null, ru = null, rest = [];
+    files.forEach(function (f) { var l = langOf(f.name); if (l === 'EN' && !en) en = f; else if (l === 'RU' && !ru) ru = f; else rest.push(f); });
+    if (!en && rest.length) en = rest.shift();
+    if (!ru && rest.length) ru = rest.shift();
+    if (en) setFile('EN', en);
+    if (ru) setFile('RU', ru);
+    if (files.length > 2) msg($('uploadMsg'), 'Взяты два файла из ' + files.length + '. Проверьте, что они разложены правильно.', 'err');
+  }
+  document.querySelectorAll('.drop').forEach(function (zone) {
+    var lang = zone.dataset.lang, input = zone.querySelector('input[type=file]');
+    input.addEventListener('change', function () { placeFiles(input.files, lang); });
+    ['dragenter', 'dragover'].forEach(function (ev) { zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('over'); }); });
+    ['dragleave', 'dragend'].forEach(function (ev) { zone.addEventListener(ev, function () { zone.classList.remove('over'); }); });
+    zone.addEventListener('drop', function (e) { e.preventDefault(); zone.classList.remove('over'); placeFiles(e.dataTransfer && e.dataTransfer.files, lang); });
+    zone.querySelector('.clear').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); setFile(lang, null); });
+  });
+  // файл, брошенный мимо зоны, не должен открываться в браузере вместо сайта
+  ['dragover', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (!e.target.closest || !e.target.closest('.drop')) e.preventDefault(); }); });
 
   function readFile(file) {
     return new Promise(function (resolve, reject) {
-      var ext = (file.name.match(/\.[A-Za-z0-9]+$/) || [''])[0].toLowerCase();
-      if (ALLOWED.indexOf(ext) < 0) return reject(new Error('Неподдерживаемый формат: ' + file.name));
-      if (file.size > MAX_MB * 1024 * 1024) return reject(new Error('Файл больше ' + MAX_MB + ' МБ: ' + file.name));
       var r = new FileReader();
       r.onload = function () { resolve({ name: file.name, mime: file.type || 'application/octet-stream', data: String(r.result).split(',')[1] || '' }); };
       r.onerror = function () { reject(new Error('Не удалось прочитать файл ' + file.name)); };
       r.readAsDataURL(file);
     });
   }
-
   $('uploadForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var en = $('fileEn').files[0], ru = $('fileRu').files[0], btn = $('uploadBtn');
-    if (!en || !ru) { msg($('uploadMsg'), 'Приложите оба файла.', 'err'); return; }
-    if (!$('uploader').value.trim()) { msg($('uploadMsg'), 'Укажите, кто загружает файлы.', 'err'); return; }
-    btn.disabled = true; msg($('uploadMsg'), 'Отправляю файлы…');
-    Promise.all([readFile(en), readFile(ru)]).then(function (files) {
+    var btn = $('uploadBtn');
+    if (!picked.EN || !picked.RU) { msg($('uploadMsg'), 'Добавьте оба файла: оригинал на английском и перевод на русский.', 'err'); return; }
+    if (!$('uploader').value.trim()) { $('uploader').classList.add('invalid'); msg($('uploadMsg'), 'Укажите, кто загружает файлы.', 'err'); $('uploader').focus(); return; }
+    busy(btn, true, 'Отправляю…');
+    msg($('uploadMsg'), 'Отправляю файлы, для больших документов это может занять до минуты, не закрывайте страницу.', 'wait');
+    Promise.all([readFile(picked.EN), readFile(picked.RU)]).then(function (files) {
       return api('upload', { en: files[0], ru: files[1], uploader: $('uploader').value.trim(),
                              project: $('project').value.trim(), comment: $('comment').value.trim() });
     }).then(function (res) {
-      msg($('uploadMsg'), 'Готово: файлы сохранены как «' + res.en + '» и «' + res.ru + '». Термины появятся в глоссарии после ближайшей ежедневной обработки.', 'ok');
-      $('fileEn').value = ''; $('fileRu').value = ''; $('comment').value = '';
+      msg($('uploadMsg'), 'Файлы сохранены как «' + res.en + '» и «' + res.ru + '». Термины появятся в глоссарии после ближайшей ежедневной обработки.', 'ok');
+      setFile('EN', null); setFile('RU', null); $('comment').value = '';
     }).catch(function (err) { msg($('uploadMsg'), err.message, 'err'); })
-      .then(function () { btn.disabled = false; });
+      .then(function () { busy(btn, false); });
   });
+  $('uploader').addEventListener('input', function () { this.classList.remove('invalid'); });
 
   // ---------- просмотр ----------
   function loadGlossary() {
-    $('vBody').innerHTML = '<tr><td colspan="4" class="empty">Загрузка…</td></tr>';
+    setEmpty('Загружаю глоссарий…');
     return api('glossary').then(function (rows) { GLOSSARY = rows; page = 1; renderView(); })
-      .catch(function (err) { $('vBody').innerHTML = ''; var tr = document.createElement('tr'), td = document.createElement('td');
-        td.colSpan = 4; td.className = 'empty'; td.textContent = 'Не удалось загрузить глоссарий: ' + err.message; tr.appendChild(td); $('vBody').appendChild(tr); });
+      .catch(function (err) { setEmpty('Не удалось загрузить глоссарий: ' + err.message); });
   }
-
+  function setEmpty(text) {
+    var body = $('vBody'); body.innerHTML = '';
+    var tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.className = 'empty'; td.textContent = text;
+    tr.appendChild(td); body.appendChild(tr);
+  }
   function norm(s) { return String(s || '').trim().toLowerCase(); }
-
   function stems(q) {
     return norm(q).split(/[^a-zа-яё0-9]+/i).filter(function (w) { return w.length >= 2 && STOP.indexOf(w) < 0; })
       .map(function (w) { return w.length > 5 ? w.slice(0, w.length - 2) : w; });
   }
-
   function syncViewSubs() {
     if (!OPTIONS) return;
     var t = $('vTopic').value;
-    var subs = (OPTIONS.subs || []).filter(function (s) { return subVisible(s, t ? [t] : []); });
-    fillSelect($('vSub'), subs, 'Все подтемы');
+    fillSelect($('vSub'), (OPTIONS.subs || []).filter(function (s) { return subVisible(s, t ? [t] : []); }), 'Все подтемы');
   }
-
   function filtered() {
     var t = $('vTopic').value, s = $('vSub').value, p = $('vProject').value, st = stems($('vSearch').value);
-    var rows = (GLOSSARY || []).filter(function (r) {
-      return (!t || r.topic === t) && (!s || r.sub === s) && (!p || r.project === p);
-    });
+    var rows = (GLOSSARY || []).filter(function (r) { return (!t || r.topic === t) && (!s || r.sub === s) && (!p || r.project === p); });
     if (!st.length) return rows;
     return rows.map(function (r) {
       var text = norm([r.en, r.ru, r.topic, r.sub, r.ctxEn, r.ctxRu, r.note].join(' '));
@@ -394,35 +514,32 @@
     }).filter(function (x) { return x.score === st.length || (st.length > 2 && x.score > 0); })
       .sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.r; });
   }
-
   function cell(tr, text, cls) { var td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; }
-  function sub(td, text, cls) { if (!text) return; var d = document.createElement('div'); d.className = cls; d.textContent = text; td.appendChild(d); }
-
+  function line(td, text, cls) { if (!text) return; var d = document.createElement('div'); d.className = cls; d.textContent = text; td.appendChild(d); }
   function renderView() {
-    var rows = filtered(), body = $('vBody'), pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    var rows = filtered(), pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
     page = Math.min(page, pages);
     $('vCount').textContent = 'Найдено терминов: ' + rows.length + (GLOSSARY ? ' из ' + GLOSSARY.length : '');
-    body.innerHTML = '';
-    if (!rows.length) { var tr0 = document.createElement('tr'); cell(tr0, 'Ничего не найдено.', 'empty').colSpan = 4; body.appendChild(tr0); }
-    rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach(function (r) {
-      var tr = document.createElement('tr');
-      sub(cell(tr, r.en, 'term'), r.ctxEn, 'ctx');
-      var ru = cell(tr, r.ru); sub(ru, r.ctxRu, 'ctx'); sub(ru, r.note, 'note');
-      cell(tr, r.sub || r.topic);
-      cell(tr, r.project);
-      body.appendChild(tr);
-    });
+    if (!rows.length) { setEmpty('Ничего не найдено. Измените запрос или фильтры.'); } else {
+      var body = $('vBody'); body.innerHTML = '';
+      rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach(function (r) {
+        var tr = document.createElement('tr');
+        line(cell(tr, r.en, 'term'), r.ctxEn, 'ctx');
+        var ru = cell(tr, r.ru); line(ru, r.ctxRu, 'ctx'); line(ru, r.note, 'remark');
+        cell(tr, r.sub || r.topic); cell(tr, r.project);
+        body.appendChild(tr);
+      });
+    }
     var pager = $('vPager'); pager.innerHTML = '';
     if (pages > 1) {
-      var prev = document.createElement('button'); prev.className = 'btn secondary'; prev.textContent = '← Назад'; prev.disabled = page === 1;
+      var prev = document.createElement('button'); prev.className = 'btn ghost'; prev.textContent = 'Назад'; prev.disabled = page === 1;
       prev.onclick = function () { page--; renderView(); };
       var info = document.createElement('span'); info.textContent = 'Страница ' + page + ' из ' + pages;
-      var next = document.createElement('button'); next.className = 'btn secondary'; next.textContent = 'Вперёд →'; next.disabled = page === pages;
+      var next = document.createElement('button'); next.className = 'btn ghost'; next.textContent = 'Дальше'; next.disabled = page === pages;
       next.onclick = function () { page++; renderView(); };
       pager.appendChild(prev); pager.appendChild(info); pager.appendChild(next);
     }
   }
-
   var timer;
   $('vSearch').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { page = 1; renderView(); }, 200); });
   $('vTopic').addEventListener('change', function () { syncViewSubs(); page = 1; renderView(); });
@@ -431,11 +548,10 @@
   $('vReload').addEventListener('click', function () { loadOptions(); loadGlossary(); });
 
   // ---------- старт ----------
-  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) { show('setup'); return; }
-  // Пробуем войти с сохранённым кодом или без кода: если код на сервере отключён, вход не нужен.
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) { showScreen('setup'); return; }
   code = storeGet();
   api('login').then(enterApp).catch(function (err) {
-    if ($('login').hidden) { show('login'); msg($('loginMsg'), err.message, 'err'); }
+    if ($('login').hidden) { showScreen('login'); msg($('loginMsg'), err.message, 'err'); }
   });
 })();
 </script>
