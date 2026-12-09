@@ -217,7 +217,6 @@
     <div class="block">
       <h3><label for="email">Копия на почту (НЕ КОРПОРАТИВНУЮ, необязательно)</label></h3>
       <input type="email" id="email" placeholder="name@example.com">
-      <div class="hint">На адреса @irkoil.ru подборки не отправляются.</div>
     </div>
     <div class="block">
       <button class="btn" id="exportBtn" disabled>Скачать Excel</button>
@@ -258,7 +257,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var STORE = 'glossary_code';
   var code = '', OPTIONS = null, GLOSSARY = null, PAGE_SIZE = 50, page = 1, currentTab = 'upload';
-  var BLOCKED_DOMAINS = ['irkoil.ru'];
+  var BLOCKED_DOMAINS = ['irkutskoil.ru'];
   var ALLOWED = ['.docx', '.doc', '.pdf', '.xlsx', '.xls'], MAX_MB = 10;
   var picked = { EN: null, RU: null };
   var STOP = ['мне','нужен','нужна','нужно','нужны','глоссарий','глоссария','глоссарию','подборка','подборку','подборки',
@@ -388,7 +387,7 @@
     var email = $('email').value.trim();
     if (email && isBlocked(email)) {
       $('email').classList.add('invalid');
-      msg($('exportMsg'), 'Отправка на корпоративную почту (@irkoil.ru) запрещена. Укажите личный адрес или оставьте поле пустым.', 'err');
+      msg($('exportMsg'), 'Отправка на корпоративную почту (@irkutskoil.ru) запрещена. Укажите личный адрес или оставьте поле пустым.', 'err');
       $('email').focus(); return;
     }
     var f = { topics: [], subs: [], projects: [], statuses: [], query: $('query').value, email: email };
