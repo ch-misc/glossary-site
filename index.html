@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Глоссарий EN-RU</title>
+<script>
+  // ▼▼▼ Адрес веб-приложения Apps Script (заканчивается на /exec). Вставьте свой между кавычками. ▼▼▼
+  const API_URL = 'ВСТАВЬТЕ_СЮДА_АДРЕС_ВЕБ-ПРИЛОЖЕНИЯ';
+  // ▲▲▲
+</script>
+<style>
+  :root{--navy:#1F3864;--navy-2:#2c4a7c;--ink:#1f2933;--muted:#52606d;--faint:#7b8794;--line:#d9e2ec;--bg:#f4f6fa;--ok:#1e7a46;--err:#b42318;--warn:#a15c07}
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:var(--ink);font-size:15px}
+  header{background:var(--navy);color:#fff}
+  .bar{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .bar h1{font-size:19px;margin:0;font-weight:bold;letter-spacing:.2px}
+  .bar button.link{background:none;border:0;color:#cfd8e6;cursor:pointer;font-size:14px;padding:4px}
+  .bar button.link:hover{color:#fff;text-decoration:underline}
+  main{max-width:1080px;margin:0 auto;padding:24px}
+  .card{background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .narrow{max-width:420px;margin:48px auto}
+  .tabs{display:flex;gap:4px;margin-bottom:-1px}
+  .tabs button{background:#e4e9f1;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:11px 20px;font-size:15px;cursor:pointer;color:var(--muted)}
+  .tabs button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:bold}
+  .panel{border-top-left-radius:0}
+  h2{font-size:18px;color:var(--navy);margin:0 0 6px}
+  p.lead{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.45}
+  fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 16px;padding:12px 16px}
+  legend{font-weight:bold;padding:0 6px;font-size:14px}
+  label.field{display:block;font-weight:bold;font-size:14px;margin:0 0 6px}
+  label.field .req{color:var(--err)}
+  .row{margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr}.tabs button{padding:10px 12px}}
+  input[type=text],input[type=email],input[type=password],input[type=search],select{width:100%;padding:9px 11px;border:1px solid #cbd2d9;border-radius:6px;font-size:15px;font-family:inherit;background:#fff}
+  input[type=file]{font-size:14px}
+  input:focus,select:focus,button:focus-visible{outline:2px solid #7aa2e3;outline-offset:1px}
+  label.opt{display:inline-flex;align-items:center;gap:6px;margin:4px 18px 4px 0;font-size:14px;cursor:pointer}
+  label.opt.hidden{display:none}
+  .hint{font-size:12px;color:var(--faint);margin-top:6px}
+  .btn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:11px 22px;font-size:15px;cursor:pointer}
+  .btn:hover{background:var(--navy-2)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn.secondary{background:#e4e9f1;color:var(--navy)}
+  .msg{margin-top:14px;font-size:14px;line-height:1.5}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+  .msg a{color:var(--navy)}
+  .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+  @media (max-width:860px){.filters{grid-template-columns:1fr 1fr}}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:6px 0 10px;gap:12px;flex-wrap:wrap}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:bold;position:sticky;top:0}
+  td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#f8fafc}
+  td.term{font-weight:bold}
+  td .ctx{color:var(--muted);font-size:12.5px;margin-top:3px;font-weight:normal}
+  td .note{color:var(--warn);font-size:12.5px;margin-top:4px}
+  .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-size:14px}
+  .empty{padding:28px;text-align:center;color:var(--muted)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Глоссарий EN-RU</h1>
+  <button class="link" id="logout" hidden>Выйти</button>
+</div></header>
+
+<main>
+  <!-- Вход -->
+  <section id="login" class="card narrow" hidden>
+    <h2>Вход</h2>
+    <p class="lead">Введите код доступа, который вам выдал администратор глоссария.</p>
+    <form id="loginForm">
+      <div class="row">
+        <label class="field" for="code">Код доступа</label>
+        <input type="password" id="code" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit" id="loginBtn">Войти</button>
+      <div class="msg err" id="loginMsg" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- Приложение -->
+  <section id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="upload" aria-selected="true">Загрузка</button>
+      <button role="tab" data-tab="export" aria-selected="false">Выгрузка</button>
+      <button role="tab" data-tab="view" aria-selected="false">Просмотр</button>
+    </div>
+
+    <!-- Загрузка -->
+    <div class="card panel" data-panel="upload">
+      <h2>Загрузить оригинал и перевод</h2>
+      <p class="lead">Агент разберёт пару при ближайшей ежедневной обработке и добавит новые термины в глоссарий. Форматы: .docx, .doc, .pdf, .xlsx, .xls, до 10 МБ каждый.</p>
+      <form id="uploadForm">
+        <div class="grid2">
+          <div class="row">
+            <label class="field" for="fileEn">Файл на английском <span class="req">*</span></label>
+            <input type="file" id="fileEn" accept=".docx,.doc,.pdf,.xlsx,.xls" required>
+          </div>
+          <div class="row">
+            <label class="field" for="fileRu">Файл на русском <span class="req">*</span></label>
+            <input type="file" id="fileRu" accept=".docx,.doc,.pdf,.xlsx,.xls" required>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="row">
+            <label class="field" for="uploader">Кто загружает <span class="req">*</span></label>
+            <input type="text" id="uploader" placeholder="Имя или почта" required>
+          </div>
+          <div class="row">
+            <label class="field" for="project">Проект</label>
+            <input type="text" id="project" list="projectList" placeholder="Необязательно">
+            <datalist id="projectList"></datalist>
+          </div>
+        </div>
+        <div class="row">
+          <label class="field" for="comment">Комментарий</label>
+          <input type="text" id="comment" placeholder="Необязательно">
+        </div>
+        <button class="btn" type="submit" id="uploadBtn">Отправить</button>
+        <div class="msg" id="uploadMsg" role="status"></div>
+      </form>
+    </div>
+
+    <!-- Выгрузка -->
+    <div class="card panel" data-panel="export" hidden>
+      <h2>Скачать подборку</h2>
+      <p class="lead">Опишите, что нужно, и/или отметьте тематики. Если в поле ничего не отмечено, оно не ограничивает выборку.</p>
+      <fieldset><legend>Поиск по запросу (необязательно)</legend>
+        <input type="text" id="query" placeholder="Например: глоссарий по позициям технологического оборудования">
+        <div class="hint">Поиск по словам запроса в терминах, переводах, тематиках и контексте. Отмеченные ниже тематики дополнительно сужают поиск.</div>
+      </fieldset>
+      <div id="groups">Загрузка списков…</div>
+      <fieldset><legend>Копия на почту (НЕ КОРПОРАТИВНУЮ, необязательно)</legend>
+        <input type="email" id="email" placeholder="name@example.com">
+      </fieldset>
+      <button class="btn" id="exportBtn" disabled>Скачать Excel</button>
+      <div class="msg" id="exportMsg" role="status"></div>
+    </div>
+
+    <!-- Просмотр -->
+    <div class="card panel" data-panel="view" hidden>
+      <h2>Глоссарий</h2>
+      <div class="filters">
+        <input type="search" id="vSearch" placeholder="Поиск: термин, перевод, контекст…" aria-label="Поиск">
+        <select id="vTopic" aria-label="Тематика"><option value="">Все тематики</option></select>
+        <select id="vSub" aria-label="Подтема"><option value="">Все подтемы</option></select>
+        <select id="vProject" aria-label="Проект"><option value="">Все проекты</option></select>
+      </div>
+      <div class="meta"><span id="vCount"></span><button class="btn secondary" id="vReload">Обновить</button></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Термин (EN)</th><th>Перевод (RU)</th><th>Подтема</th><th>Проект</th></tr></thead>
+          <tbody id="vBody"><tr><td colspan="4" class="empty">Загрузка…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pager" id="vPager"></div>
+    </div>
+  </section>
+
+  <!-- Сайт не настроен -->
+  <section id="setup" class="card narrow" hidden>
+    <h2>Сайт ещё не настроен</h2>
+    <p class="lead">Администратору: откройте файл <b>index.html</b> в репозитории и вставьте адрес веб-приложения Apps Script в строку <code>API_URL</code>.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var STORE = 'glossary_code';
+  var code = '';
+  var OPTIONS = null, GLOSSARY = null;
+  var PAGE_SIZE = 50, page = 1;
+  var STOP = ['мне','нужен','нужна','нужно','нужны','глоссарий','глоссария','глоссарию','подборка','подборку','подборки',
+    'термины','терминов','терминам','список','хочу','дай','дайте','пожалуйста','для','про','по','на','в','и','с','о','об',
+    'все','всё','the','a','an','of','for','and','on','in','to','terms','glossary'];
+
+  function storeGet() { try { return localStorage.getItem(STORE) || ''; } catch (e) { return ''; } }
+  function storeSet(v) { try { v ? localStorage.setItem(STORE, v) : localStorage.removeItem(STORE); } catch (e) {} }
+
+  function api(action, payload) {
+    var body = Object.assign({ action: action, code: code }, payload || {});
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })   // text/plain — без лишних CORS-проверок
+      .then(function (r) {
+        if (!r.ok) throw new Error('Сервер ответил ' + r.status);
+        return r.json();
+      })
+      .then(function (res) {
+        if (res.auth === false) { logout('Код доступа изменился или неверен. Войдите снова.'); throw new Error(res.error); }
+        if (!res.ok) throw new Error(res.error || 'Ошибка сервера');
+        return res.data;
+      }, function (err) {
+        if (err instanceof TypeError) throw new Error('Нет связи с сервером глоссария. Проверьте интернет или сообщите администратору.');
+        throw err;
+      });
+  }
+
+  function show(section) {
+    ['login', 'app', 'setup'].forEach(function (s) { $(s).hidden = s !== section; });
+    $('logout').hidden = section !== 'app';
+  }
+
+  function msg(el, text, kind) { el.className = 'msg' + (kind ? ' ' + kind : ''); el.textContent = text; }
+
+  function logout(text) {
+    code = ''; storeSet(''); OPTIONS = null; GLOSSARY = null;
+    show('login'); msg($('loginMsg'), text || '', 'err'); $('code').value = ''; $('code').focus();
+  }
+
+  function enterApp() {
+    show('app');
+    loadOptions();
+  }
+
+  // ---------- вход ----------
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('loginBtn');
+    code = $('code').value.trim();
+    if (!code) return;
+    btn.disabled = true; msg($('loginMsg'), 'Проверяю…');
+    api('login').then(function () { storeSet(code); msg($('loginMsg'), ''); enterApp(); })
+      .catch(function (err) { msg($('loginMsg'), err.message, 'err'); })
+      .then(function () { btn.disabled = false; });
+  });
+  $('logout').addEventListener('click', function () { logout(''); });
+
+  // ---------- вкладки ----------
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== b.dataset.tab; });
+      if (b.dataset.tab === 'view' && !GLOSSARY) loadGlossary();
+    });
+  });
+
+  // ---------- справочники ----------
+  function loadOptions() {
+    return api('options').then(function (o) {
+      OPTIONS = o;
+      renderGroups(o);
+      var dl = $('projectList'); dl.innerHTML = '';
+      (o.projects || []).forEach(function (p) { var opt = document.createElement('option'); opt.value = p; dl.appendChild(opt); });
+      fillSelect($('vTopic'), o.topics, 'Все тематики');
+      fillSelect($('vProject'), o.projects, 'Все проекты');
+      syncViewSubs();
+    }).catch(function (err) { $('groups').textContent = 'Не удалось загрузить списки: ' + err.message; });
+  }
+
+  function fillSelect(sel, list, allLabel) {
+    var cur = sel.value; sel.innerHTML = '';
+    var first = document.createElement('option'); first.value = ''; first.textContent = allLabel; sel.appendChild(first);
+    (list || []).forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    if ((list || []).indexOf(cur) >= 0) sel.value = cur;
+  }
+
+  // ---------- выгрузка ----------
+  var GROUPS = [['topics', 'Тематика'], ['subs', 'Подтема'], ['projects', 'Проект']];
+
+  function renderGroups(o) {
+    var box = $('groups'); box.innerHTML = '';
+    GROUPS.forEach(function (g) {
+      var fs = document.createElement('fieldset');
+      var lg = document.createElement('legend'); lg.textContent = g[1]; fs.appendChild(lg);
+      var list = o[g[0]] || [];
+      if (!list.length) { var h = document.createElement('span'); h.className = 'hint'; h.textContent = 'пока нет значений'; fs.appendChild(h); }
+      list.forEach(function (v) {
+        var l = document.createElement('label'); l.className = 'opt'; l.dataset.g = g[0]; l.dataset.v = v;
+        var c = document.createElement('input'); c.type = 'checkbox'; c.dataset.g = g[0]; c.value = v;
+        l.appendChild(c); l.appendChild(document.createTextNode(v)); fs.appendChild(l);
+      });
+      if (g[0] === 'subs') { var sh = document.createElement('div'); sh.className = 'hint'; sh.id = 'subsHint'; fs.appendChild(sh); }
+      box.appendChild(fs);
+    });
+    box.querySelectorAll('input[data-g=topics]').forEach(function (c) { c.addEventListener('change', syncExportSubs); });
+    $('exportBtn').disabled = false;
+  }
+
+  function subVisible(sub, pickedTopics) {
+    if (!pickedTopics.length) return true;
+    var topics = (OPTIONS && OPTIONS.subTopics && OPTIONS.subTopics[sub]) || [];
+    return topics.some(function (t) { return pickedTopics.indexOf(t) >= 0; });
+  }
+
+  function syncExportSubs() {
+    var picked = [];
+    document.querySelectorAll('input[data-g=topics]:checked').forEach(function (c) { picked.push(c.value); });
+    var shown = 0;
+    document.querySelectorAll('label.opt[data-g=subs]').forEach(function (l) {
+      var vis = subVisible(l.dataset.v, picked);
+      l.classList.toggle('hidden', !vis);
+      if (!vis) l.querySelector('input').checked = false; else shown++;
+    });
+    var hint = $('subsHint'); if (hint) hint.textContent = picked.length && !shown ? 'У выбранной тематики пока нет подтем.' : '';
+  }
+
+  function doExport() {
+    var btn = $('exportBtn'); if (btn.disabled) return;
+    var f = { topics: [], subs: [], projects: [], statuses: [], query: $('query').value, email: $('email').value.trim() };
+    document.querySelectorAll('#groups input[type=checkbox]:checked').forEach(function (c) { f[c.dataset.g].push(c.value); });
+    btn.disabled = true;
+    msg($('exportMsg'), f.query.trim() ? 'Подбираю термины по запросу…' : 'Готовлю файл…');
+    api('export', { filters: f }).then(function (res) {
+      if (!res.count) { msg($('exportMsg'), 'По выбранным условиям (' + res.label + ') терминов пока нет.'); return; }
+      var bin = atob(res.data), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      var href = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = href; a.download = res.name; document.body.appendChild(a); a.click(); a.remove();
+      var box = $('exportMsg'); box.className = 'msg ok';
+      box.textContent = 'Готово: ' + res.count + ' терминов (' + res.label + '). Файл сохранён в загрузки.' + (res.mailed ? ' Копия отправлена на почту.' : '') + ' ';
+      var again = document.createElement('a'); again.href = href; again.download = res.name; again.textContent = 'Скачать ещё раз';
+      box.appendChild(again);
+    }).catch(function (err) { msg($('exportMsg'), err.message, 'err'); })
+      .then(function () { btn.disabled = false; });
+  }
+  $('exportBtn').addEventListener('click', doExport);
+  $('query').addEventListener('keydown', function (e) { if (e.key === 'Enter') doExport(); });
+
+  // ---------- загрузка ----------
+  var ALLOWED = ['.docx', '.doc', '.pdf', '.xlsx', '.xls'], MAX_MB = 10;
+
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var ext = (file.name.match(/\.[A-Za-z0-9]+$/) || [''])[0].toLowerCase();
+      if (ALLOWED.indexOf(ext) < 0) return reject(new Error('Неподдерживаемый формат: ' + file.name));
+      if (file.size > MAX_MB * 1024 * 1024) return reject(new Error('Файл больше ' + MAX_MB + ' МБ: ' + file.name));
+      var r = new FileReader();
+      r.onload = function () { resolve({ name: file.name, mime: file.type || 'application/octet-stream', data: String(r.result).split(',')[1] || '' }); };
+      r.onerror = function () { reject(new Error('Не удалось прочитать файл ' + file.name)); };
+      r.readAsDataURL(file);
+    });
+  }
+
+  $('uploadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var en = $('fileEn').files[0], ru = $('fileRu').files[0], btn = $('uploadBtn');
+    if (!en || !ru) { msg($('uploadMsg'), 'Приложите оба файла.', 'err'); return; }
+    if (!$('uploader').value.trim()) { msg($('uploadMsg'), 'Укажите, кто загружает файлы.', 'err'); return; }
+    btn.disabled = true; msg($('uploadMsg'), 'Отправляю файлы…');
+    Promise.all([readFile(en), readFile(ru)]).then(function (files) {
+      return api('upload', { en: files[0], ru: files[1], uploader: $('uploader').value.trim(),
+                             project: $('project').value.trim(), comment: $('comment').value.trim() });
+    }).then(function (res) {
+      msg($('uploadMsg'), 'Готово: файлы сохранены как «' + res.en + '» и «' + res.ru + '». Термины появятся в глоссарии после ближайшей ежедневной обработки.', 'ok');
+      $('fileEn').value = ''; $('fileRu').value = ''; $('comment').value = '';
+    }).catch(function (err) { msg($('uploadMsg'), err.message, 'err'); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  // ---------- просмотр ----------
+  function loadGlossary() {
+    $('vBody').innerHTML = '<tr><td colspan="4" class="empty">Загрузка…</td></tr>';
+    return api('glossary').then(function (rows) { GLOSSARY = rows; page = 1; renderView(); })
+      .catch(function (err) { $('vBody').innerHTML = ''; var tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = 4; td.className = 'empty'; td.textContent = 'Не удалось загрузить глоссарий: ' + err.message; tr.appendChild(td); $('vBody').appendChild(tr); });
+  }
+
+  function norm(s) { return String(s || '').trim().toLowerCase(); }
+
+  function stems(q) {
+    return norm(q).split(/[^a-zа-яё0-9]+/i).filter(function (w) { return w.length >= 2 && STOP.indexOf(w) < 0; })
+      .map(function (w) { return w.length > 5 ? w.slice(0, w.length - 2) : w; });
+  }
+
+  function syncViewSubs() {
+    if (!OPTIONS) return;
+    var t = $('vTopic').value;
+    var subs = (OPTIONS.subs || []).filter(function (s) { return subVisible(s, t ? [t] : []); });
+    fillSelect($('vSub'), subs, 'Все подтемы');
+  }
+
+  function filtered() {
+    var t = $('vTopic').value, s = $('vSub').value, p = $('vProject').value, st = stems($('vSearch').value);
+    var rows = (GLOSSARY || []).filter(function (r) {
+      return (!t || r.topic === t) && (!s || r.sub === s) && (!p || r.project === p);
+    });
+    if (!st.length) return rows;
+    return rows.map(function (r) {
+      var text = norm([r.en, r.ru, r.topic, r.sub, r.ctxEn, r.ctxRu, r.note].join(' '));
+      return { r: r, score: st.filter(function (x) { return text.indexOf(x) >= 0; }).length };
+    }).filter(function (x) { return x.score === st.length || (st.length > 2 && x.score > 0); })
+      .sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.r; });
+  }
+
+  function cell(tr, text, cls) { var td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; }
+  function sub(td, text, cls) { if (!text) return; var d = document.createElement('div'); d.className = cls; d.textContent = text; td.appendChild(d); }
+
+  function renderView() {
+    var rows = filtered(), body = $('vBody'), pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    page = Math.min(page, pages);
+    $('vCount').textContent = 'Найдено терминов: ' + rows.length + (GLOSSARY ? ' из ' + GLOSSARY.length : '');
+    body.innerHTML = '';
+    if (!rows.length) { var tr0 = document.createElement('tr'); cell(tr0, 'Ничего не найдено.', 'empty').colSpan = 4; body.appendChild(tr0); }
+    rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach(function (r) {
+      var tr = document.createElement('tr');
+      sub(cell(tr, r.en, 'term'), r.ctxEn, 'ctx');
+      var ru = cell(tr, r.ru); sub(ru, r.ctxRu, 'ctx'); sub(ru, r.note, 'note');
+      cell(tr, r.sub || r.topic);
+      cell(tr, r.project);
+      body.appendChild(tr);
+    });
+    var pager = $('vPager'); pager.innerHTML = '';
+    if (pages > 1) {
+      var prev = document.createElement('button'); prev.className = 'btn secondary'; prev.textContent = '← Назад'; prev.disabled = page === 1;
+      prev.onclick = function () { page--; renderView(); };
+      var info = document.createElement('span'); info.textContent = 'Страница ' + page + ' из ' + pages;
+      var next = document.createElement('button'); next.className = 'btn secondary'; next.textContent = 'Вперёд →'; next.disabled = page === pages;
+      next.onclick = function () { page++; renderView(); };
+      pager.appendChild(prev); pager.appendChild(info); pager.appendChild(next);
+    }
+  }
+
+  var timer;
+  $('vSearch').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { page = 1; renderView(); }, 200); });
+  $('vTopic').addEventListener('change', function () { syncViewSubs(); page = 1; renderView(); });
+  $('vSub').addEventListener('change', function () { page = 1; renderView(); });
+  $('vProject').addEventListener('change', function () { page = 1; renderView(); });
+  $('vReload').addEventListener('click', function () { loadOptions(); loadGlossary(); });
+
+  // ---------- старт ----------
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) { show('setup'); return; }
+  code = storeGet();
+  if (code) { enterApp(); } else { show('login'); }
+})();
+</script>
+</body>
+</html>
