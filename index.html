@@ -7,7 +7,7 @@
 <title>Глоссарий EN-RU</title>
 <script>
   // ▼▼▼ Адрес веб-приложения Apps Script (заканчивается на /exec). Вставьте свой между кавычками. ▼▼▼
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwPNL_hg0Jxf2sZjLjGBjM4hbYMScPD7XzpX0YuxJwBY1EPw1DWHD4Lwdj2Y_mfqJyYOA/exec';
+  const API_URL = 'ВСТАВЬТЕ_СЮДА_АДРЕС_ВЕБ-ПРИЛОЖЕНИЯ';
   // ▲▲▲
 </script>
 <style>
@@ -194,7 +194,10 @@
         return r.json();
       })
       .then(function (res) {
-        if (res.auth === false) { logout('Код доступа изменился или неверен. Войдите снова.'); throw new Error(res.error); }
+        if (res.auth === false) {
+          logout(code ? 'Код доступа изменился или неверен. Войдите снова.' : '');
+          throw new Error(res.error);
+        }
         if (!res.ok) throw new Error(res.error || 'Ошибка сервера');
         return res.data;
       }, function (err) {
@@ -217,6 +220,7 @@
 
   function enterApp() {
     show('app');
+    $('logout').hidden = !code;            // без кода доступа выходить не из чего
     loadOptions();
   }
 
@@ -428,8 +432,11 @@
 
   // ---------- старт ----------
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) { show('setup'); return; }
+  // Пробуем войти с сохранённым кодом или без кода: если код на сервере отключён, вход не нужен.
   code = storeGet();
-  if (code) { enterApp(); } else { show('login'); }
+  api('login').then(enterApp).catch(function (err) {
+    if ($('login').hidden) { show('login'); msg($('loginMsg'), err.message, 'err'); }
+  });
 })();
 </script>
 </body>
